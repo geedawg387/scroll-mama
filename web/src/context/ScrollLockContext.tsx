@@ -13,6 +13,7 @@ interface ScrollLockContextValue {
   scrollTop: number;
   scrollLeft: number;
   reportScrollFromMain: (top: number, left: number) => void;
+  resetScroll: () => void;
 }
 
 const ScrollLockContext = createContext<ScrollLockContextValue | null>(null);
@@ -27,6 +28,11 @@ export function ScrollLockProvider({ children }: { children: ReactNode }) {
     setScrollLeft(left);
   }, []);
 
+  const resetScroll = useCallback(() => {
+    setScrollTop(0);
+    setScrollLeft(0);
+  }, []);
+
   const value = useMemo(
     () => ({
       lockEnabled,
@@ -34,8 +40,9 @@ export function ScrollLockProvider({ children }: { children: ReactNode }) {
       scrollTop,
       scrollLeft,
       reportScrollFromMain,
+      resetScroll,
     }),
-    [lockEnabled, scrollTop, scrollLeft, reportScrollFromMain]
+    [lockEnabled, scrollTop, scrollLeft, reportScrollFromMain, resetScroll]
   );
 
   return (

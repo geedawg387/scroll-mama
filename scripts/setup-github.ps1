@@ -2,7 +2,7 @@
 # Requires: GitHub CLI (gh) authenticated — run: gh auth login
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
-$RepoName = "scroll-momma"
+$RepoName = "scroll-mama"
 
 function Find-GhExe {
     $paths = @(
