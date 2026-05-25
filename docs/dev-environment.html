@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dev Environment — scroll-mama</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../index.html">docs</a> / Dev Environment</p>
+      <h1>Development environment</h1>
+      <p>
+        scroll-mama is developed on <strong>Windows</strong> using tools already on the machine.
+        We do <strong>not</strong> require <code>make</code> or <code>winget</code> for day-to-day work.
+      </p>
+
+      <h2>Your toolchain</h2>
+      <table>
+        <thead><tr><th>Tool</th><th>Used for</th><th>Check</th></tr></thead>
+        <tbody>
+          <tr><td>PowerShell</td><td>All scripts under <code>scripts/</code></td><td><code>$PSVersionTable.PSVersion</code></td></tr>
+          <tr><td>Python 3</td><td>Config validation (YAML + JSON Schema)</td><td><code>python --version</code></td></tr>
+          <tr><td>Go 1.22+</td><td>Backend API, tests, CLI (later MVPs)</td><td><code>go version</code></td></tr>
+          <tr><td>Node.js + npm</td><td>Web UI (Vite / React)</td><td><code>node --version</code></td></tr>
+          <tr><td>Git</td><td>Version control</td><td><code>git --version</code></td></tr>
+          <tr><td>Browser</td><td>HTML docs + web UI</td><td>—</td></tr>
+        </tbody>
+      </table>
+
+      <h2>One-time Python setup</h2>
+      <pre><code>pip install -r scripts/requirements.txt</code></pre>
+
+      <h2>Commands (PowerShell, from repo root)</h2>
+      <table>
+        <thead><tr><th>Task</th><th>Command</th></tr></thead>
+        <tbody>
+          <tr><td>Verify project</td><td><code>powershell -File scripts\verify.ps1</code></td></tr>
+          <tr><td>Serve HTML docs</td><td><code>powershell -File scripts\docs.ps1</code></td></tr>
+          <tr><td>Backend API</td><td><code>powershell -File scripts\dev-backend.ps1</code></td></tr>
+          <tr><td>Web dev server</td><td><code>powershell -File scripts\dev-web.ps1</code></td></tr>
+          <tr><td>Validate config only</td><td><code>python scripts\validate_config.py config\example.yaml docs\config\schema.json</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2>npm TLS / certificate errors</h2>
+      <p>
+        If <code>npm install</code> fails with <code>UNABLE_TO_VERIFY_LEAF_SIGNATURE</code>,
+        your network may use a TLS-inspecting proxy. Options (pick one appropriate for your org):
+      </p>
+      <ul>
+        <li>Point npm at your corporate root CA: <code>npm config set cafile path\to\corp-root.pem</code></li>
+        <li>Or set <code>NODE_EXTRA_CA_CERTS</code> to that PEM file (system env var)</li>
+        <li>Until certs are fixed, use the committed <code>web/dist/</code> build or <code>npm install --strict-ssl false</code> per your security policy</li>
+      </ul>
+      <p class="muted">Avoid <code>strict-ssl false</code> unless your security team allows it.</p>
+
+      <h2>Optional: Makefile</h2>
+      <p class="muted">
+        <code>Makefile</code> targets exist for Linux/macOS or if you install <code>make</code> on Windows.
+        On this project, <strong>PowerShell scripts are canonical</strong>.
+      </p>
+    </main>
+  </div>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>

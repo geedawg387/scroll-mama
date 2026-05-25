@@ -1,0 +1,28 @@
+version: 1
+provider: file
+
+queries:
+  - id: orders_active
+    name: Active Orders
+    sql: "SELECT * FROM t WHERE status = 'ACTIVE' ORDER BY id"
+
+tables:
+  - slot: 0
+    label: "Prod (main)"
+    file: fixtures/table1/orders.csv
+  - slot: 1
+    label: "Staging"
+    file: fixtures/table2/orders.csv
+  - slot: 2
+    label: "Shard A"
+    file: fixtures/table3/orders.csv
+  - slot: 3
+    label: "Shard B"
+    file: fixtures/table4/orders.csv
+  - slot: 4
+    label: "Post-migration"
+    file: fixtures/table5/orders.csv
+
+defaults:
+  rowLimit: 1000
+  matchMode: exact

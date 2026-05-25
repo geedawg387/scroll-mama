@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security — scroll-mama</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../index.html">docs</a> / <a href="index.html">Best Practices</a> / Security</p>
+      <h1>Security Best Practices</h1>
+      <ul>
+        <li>Never commit credentials; use env vars, prompts, or CI secret stores.</li>
+        <li>Use least-privilege DB users (SELECT-only on compared objects).</li>
+        <li>Do not log connection strings or passwords (<span class="req-id">NFR3.1</span>).</li>
+        <li>Keep fixture data sanitized — no PII in repo examples.</li>
+        <li>Enforce network policies outside the tool (firewall, VPN, allowlists).</li>
+      </ul>
+    </main>
+  </div>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>

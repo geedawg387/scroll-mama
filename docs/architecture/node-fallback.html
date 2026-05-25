@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Node Fallback — scroll-mama</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../index.html">docs</a> / Architecture / Node Fallback</p>
+      <h1>Node.js Backend Fallback</h1>
+
+      <h2>When to use</h2>
+      <ul>
+        <li><code>godror</code> / Oracle Instant Client unavailable on Windows or CI.</li>
+        <li>Team preference for <code>oracledb</code> npm package.</li>
+      </ul>
+
+      <h2>Approach</h2>
+      <ol>
+        <li>Keep <a href="../api/openapi.yaml">openapi.yaml</a> as the contract.</li>
+        <li>Implement identical routes in Node (Express/Fastify).</li>
+        <li>Swap only <code>OracleProvider</code>; file/SQLite logic can remain in Go or be reimplemented.</li>
+        <li>Web and Desktop clients unchanged.</li>
+      </ol>
+
+      <p class="muted">Primary implementation remains Go unless fallback is triggered.</p>
+    </main>
+  </div>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>

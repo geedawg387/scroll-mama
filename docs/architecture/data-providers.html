@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Providers — scroll-mama</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../index.html">docs</a> / Architecture / Data Providers</p>
+      <h1>Data Providers</h1>
+
+      <h2>Interface</h2>
+      <pre><code>type DataProvider interface {
+    Execute(ctx context.Context, req ExecuteRequest) ([]TableResult, error)
+}</code></pre>
+
+      <h2>File provider (MVP 2–3)</h2>
+      <p><span class="badge mvp">MVP 2</span> Loads CSV from paths in config; returns tabular JSON per slot.</p>
+      <p><span class="badge mvp">MVP 3</span> Imports each CSV into in-memory SQLite (table alias <code>t</code>), runs user SQL with SELECT-only guard.</p>
+
+      <h2>Oracle provider (MVP 4)</h2>
+      <p>Connects with runtime credentials; executes same SQL against schema/table per slot. Credentials never logged or persisted.</p>
+
+      <h2>Fixtures (MVP 0)</h2>
+      <p>Five CSV files under <code>fixtures/table1/</code> … <code>table5/</code> with overlapping rows for highlight testing in later MVPs.</p>
+    </main>
+  </div>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>

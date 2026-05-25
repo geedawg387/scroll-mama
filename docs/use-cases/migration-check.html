@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Migration Check — scroll-mama</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../index.html">docs</a> / <a href="index.html">Use Cases</a> / Migration Check</p>
+      <h1>Pre/Post Migration Sanity Check</h1>
+      <p><strong>Scenario:</strong> Five shard or snapshot exports loaded into all panes; same query surfaces drift.</p>
+      <h2>Expected UI</h2>
+      <ul>
+        <li>Enable lock scroll; scan all five panes in parallel.</li>
+        <li>Row highlight shows which shards still match prod row.</li>
+      </ul>
+      <p><span class="req-id">FR4.2</span> <span class="req-id">FR4.3</span></p>
+    </main>
+  </div>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>

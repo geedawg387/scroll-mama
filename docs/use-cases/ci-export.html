@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CI Export — scroll-mama</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../index.html">docs</a> / <a href="index.html">Use Cases</a> / CI Export</p>
+      <h1>CI Diff Export</h1>
+      <p><strong>Scenario:</strong> Pipeline runs non-interactive compare and fails on drift.</p>
+      <pre><code>scroll-mama run --config config/example.yaml --query orders_active \
+  --provider file --row-limit 1000 --output results.json</code></pre>
+      <p><span class="req-id">FR8.2</span> <span class="badge mvp">MVP 6</span></p>
+    </main>
+  </div>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>

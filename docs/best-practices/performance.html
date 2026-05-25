@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Performance — scroll-mama</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../index.html">docs</a> / <a href="index.html">Best Practices</a> / Performance</p>
+      <h1>Performance Best Practices</h1>
+      <ul>
+        <li>Start with 1,000-row limit before loading full result sets.</li>
+        <li>Target: 10k rows × 5 tables within 5 seconds (<span class="req-id">NFR1.1</span>).</li>
+        <li>Use virtualized grids for large row counts (MVP 1+).</li>
+        <li>Memoize row-match keys for sub-100ms highlight (<span class="req-id">NFR1.2</span>).</li>
+      </ul>
+    </main>
+  </div>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+# web/dist/ is committed (built output) for static preview without npm
+
+# Go
+backend/bin/
+*.exe
+*.test
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tauri
+desktop/target/
+desktop/src-tauri/target/
+
+# Logs
+*.log
+
+# Python
+.ipynb_checkpoints/
+__pycache__/

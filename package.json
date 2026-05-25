@@ -1,0 +1,12 @@
+{
+  "name": "scroll-mama",
+  "private": true,
+  "version": "0.1.0",
+  "description": "scroll-mama monorepo root — scripts delegate to web/ and backend/",
+  "scripts": {
+    "dev": "npm run dev --prefix web",
+    "build": "npm run build --prefix web",
+    "install:web": "npm install --prefix web",
+    "verify:web": "npm install --prefix web && npm run build --prefix web"
+  }
+}

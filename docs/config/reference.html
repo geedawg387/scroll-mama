@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Config Reference — scroll-mama</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../index.html">docs</a> / Config / Reference</p>
+      <h1>Configuration Reference</h1>
+      <p>YAML config validated by <a href="schema.json">schema.json</a>. Example: <code>config/example.yaml</code>.</p>
+
+      <h2>Top-level fields</h2>
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>version</code></td><td>integer</td><td>Must be <code>1</code></td></tr>
+          <tr><td><code>provider</code></td><td>string</td><td><code>file</code> or <code>oracle</code></td></tr>
+          <tr><td><code>queries</code></td><td>array</td><td>Saved queries with <code>id</code>, <code>name</code>, <code>sql</code></td></tr>
+          <tr><td><code>tables</code></td><td>array (5)</td><td>Slots 0–4; slot 0 is main in UI</td></tr>
+          <tr><td><code>defaults</code></td><td>object</td><td><code>rowLimit</code> (0 = all), <code>matchMode</code> (<code>exact</code>)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Table slot (file mode)</h2>
+      <pre><code>- slot: 0
+  label: "Prod (main)"
+  file: fixtures/table1/orders.csv</code></pre>
+
+      <h2>Table slot (oracle mode, MVP 4)</h2>
+      <pre><code>- slot: 1
+  label: "Staging"
+  schema: STAGING
+  table: ORDERS</code></pre>
+
+      <h2>Validation</h2>
+      <pre><code>python scripts/validate_config.py config/example.yaml docs/config/schema.json
+powershell -File scripts\verify.ps1</code></pre>
+    </main>
+  </div>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>

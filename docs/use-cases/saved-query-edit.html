@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Saved Query Edit — scroll-mama</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../index.html">docs</a> / <a href="index.html">Use Cases</a> / Saved Query</p>
+      <h1>Ad-hoc Query from Saved Library</h1>
+      <p><strong>Scenario:</strong> Pick <code>orders_active</code> from config, tweak SQL in editor, refresh all panes.</p>
+      <h2>Config</h2>
+      <pre><code>queries:
+  - id: orders_active
+    name: Active Orders
+    sql: "SELECT * FROM t WHERE status = 'ACTIVE' ORDER BY id"</code></pre>
+      <p><span class="req-id">FR2.2</span> <span class="req-id">FR2.3</span> <span class="req-id">FR2.4</span> <span class="badge mvp">MVP 3</span></p>
+    </main>
+  </div>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>
