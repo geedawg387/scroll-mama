@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo: Empty state — scroll-mama</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../../index.html">docs</a> / <a href="index.html">UX Demos</a> / Empty state</p>
+      <a class="app-link" href="http://localhost:5173" target="_blank" rel="noopener">Open app →</a>
+      <h1>Demo: Empty state</h1>
+      <p><strong>Goal:</strong> Confirm the app starts blank and prompts you to add a main source.</p>
+      <p class="muted setup-note"><strong>Setup:</strong> If starting fresh, complete <a href="empty-state.html">Empty state</a>, <a href="add-sources.html">Add sources</a>, and <a href="run-query.html">Run query</a> first.</p>
+
+      <h2>Steps</h2>
+      <ol class="demo-steps">
+        <li>Start the app per <a href="index.html">UI Demos hub</a> and open <a href="http://localhost:5173" target="_blank" rel="noopener">http://localhost:5173</a>.</li>
+        <li>Hard-refresh the browser (Ctrl+Shift+R).</li>
+        <li>Confirm the welcome message <strong>Compare up to five data sources</strong> and button <strong>Add main source</strong>.</li>
+        <li>Confirm Query, Refresh, and row-limit controls are disabled.</li>
+        <li>Confirm the SQL editor is disabled.</li>
+      </ol>
+
+      <div class="expected">
+        <h3>Expected result</h3>
+        <ul>
+          <li>No data panes and no auto-loaded query results.</li>
+          <li>User must add at least one source before running queries.</li>
+        </ul>
+      </div>
+
+      <nav class="demo-nav">
+        <a href="index.html">← Hub</a>
+        <a href="add-sources.html">Next: Add sources →</a>
+      </nav>
+    </main>
+  </div>
+  <script src="../../assets/nav.js"></script>
+</body>
+</html>

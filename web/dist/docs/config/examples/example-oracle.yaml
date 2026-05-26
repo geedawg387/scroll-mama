@@ -1,0 +1,36 @@
+version: 1
+provider: oracle
+
+queries:
+  - id: orders_active
+    name: Active Orders
+    sql: "SELECT * FROM t WHERE status = 'ACTIVE' ORDER BY id"
+  - id: orders_all
+    name: All Orders
+    sql: "SELECT * FROM t ORDER BY id"
+
+tables:
+  - slot: 0
+    label: "Prod (main)"
+    schema: PROD
+    table: ORDERS
+  - slot: 1
+    label: "Staging"
+    schema: STAGING
+    table: ORDERS
+  - slot: 2
+    label: "Shard A"
+    schema: SHARD_A
+    table: ORDERS
+  - slot: 3
+    label: "Shard B"
+    schema: SHARD_B
+    table: ORDERS
+  - slot: 4
+    label: "Post-migration"
+    schema: MIGRATED
+    table: ORDERS
+
+defaults:
+  rowLimit: 1000
+  matchMode: exact

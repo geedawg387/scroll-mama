@@ -1,0 +1,36 @@
+version: 1
+provider: mysql
+
+queries:
+  - id: orders_active
+    name: Active Orders
+    sql: "SELECT * FROM t WHERE status = 'ACTIVE' ORDER BY id"
+  - id: orders_all
+    name: All Orders
+    sql: "SELECT * FROM t ORDER BY id"
+
+tables:
+  - slot: 0
+    label: "Prod (main)"
+    schema: prod
+    table: orders
+  - slot: 1
+    label: "Staging"
+    schema: staging
+    table: orders
+  - slot: 2
+    label: "Shard A"
+    schema: shard_a
+    table: orders
+  - slot: 3
+    label: "Shard B"
+    schema: shard_b
+    table: orders
+  - slot: 4
+    label: "Post-migration"
+    schema: migrated
+    table: orders
+
+defaults:
+  rowLimit: 1000
+  matchMode: exact

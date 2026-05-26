@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo: Query selector — scroll-mama</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../../index.html">docs</a> / <a href="index.html">UX Demos</a> / Query selector</p>
+      <a class="app-link" href="http://localhost:5173" target="_blank" rel="noopener">Open app →</a>
+      <h1>Demo: Query selector &amp; refresh</h1>
+      <p><strong>Goal:</strong> Switch between saved queries and reload all five panes.</p>
+      <p class="muted setup-note"><strong>Setup:</strong> If starting fresh, complete <a href="empty-state.html">Empty state</a>, <a href="add-sources.html">Add sources</a>, and <a href="run-query.html">Run query</a> first.</p>
+      <p>
+        <span class="req-id">FR2.2</span>
+        <span class="req-id">FR7.1</span>
+        <span class="req-id">FR7.3</span>
+      </p>
+
+      <h2>Steps</h2>
+      <ol class="demo-steps">
+        <li>With <strong>Active Orders</strong> selected, note Prod shows up to 1,000 rows and followers have fewer ACTIVE rows due to missing ids.</li>
+        <li>Open the <strong>Query</strong> dropdown and choose <strong>All Orders</strong>.</li>
+        <li>Wait for loading to finish. Staging should show more rows than under Active Orders (includes non-ACTIVE ids).</li>
+        <li>Switch to <strong>Pending Orders</strong>. Row counts drop in all panes; with All rows, Staging still includes ids 800–850 (follower-only block).</li>
+        <li>Click <strong>Refresh</strong> while on Pending Orders — row counts stay the same; any row selection and scroll position reset.</li>
+        <li>Switch back to <strong>Active Orders</strong> and confirm Prod shows the truncation banner again if row limit is 1,000.</li>
+      </ol>
+
+      <div class="expected">
+        <h3>Expected result</h3>
+        <ul>
+          <li>Each query change reloads all five panes with different row counts.</li>
+          <li>SQL editor text updates to match the selected query’s default SQL.</li>
+          <li>Refresh clears highlights and scroll (no row stays selected after refresh).</li>
+        </ul>
+      </div>
+
+      <h2>Troubleshooting</h2>
+      <p class="muted">Dropdown empty — hard-refresh the page. Loading stuck — check browser console for errors.</p>
+
+      <nav class="demo-nav">
+        <a href="five-pane-layout.html">← Five-pane layout</a>
+        <a href="sql-editor.html">Next: SQL editor →</a>
+      </nav>
+    </main>
+  </div>
+  <script src="../../assets/nav.js"></script>
+</body>
+</html>

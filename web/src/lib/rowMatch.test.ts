@@ -36,33 +36,65 @@ describe("buildMatchMap", () => {
 });
 
 describe("buildHighlightsBySlot", () => {
+  const columns = ["id", "customer", "status", "amount", "updated_at"];
+
   it("returns empty when no selection", () => {
     expect(
-      buildHighlightsBySlot([[1]], [{ slot: 1, rows: [[1]] }], null).size
+      buildHighlightsBySlot(
+        [[1]],
+        columns,
+        [{ slot: 1, rows: [[1]], columns }],
+        null,
+        false
+      ).size
     ).toBe(0);
   });
 
-  it("highlights exact match in followers only", () => {
+  it("highlights follower rows with the same id when unlocked", () => {
     const main = [
       [15, "Omicron Inc", "ACTIVE", 3300.0, "2025-01-24"],
       [16, "Pi NewCo", "ACTIVE", 50.0, "2025-01-25"],
     ];
-    const staging = [
-      [15, "Omicron Inc", "ACTIVE", 3300.0, "2025-01-24"],
-      [16, "Pi NewCo", "ACTIVE", 50.0, "2025-01-25"],
-    ];
+    const staging = [[16, "Pi NewCo", "ACTIVE", 50.0, "2025-01-25"]];
     const highlights = buildHighlightsBySlot(
       main,
-      [{ slot: 1, rows: staging }],
-      0
+      columns,
+      [{ slot: 1, rows: staging, columns }],
+      1,
+      false
     );
     expect(highlights.get(1)).toEqual(new Set([0]));
+  });
 
-    const noMatch = buildHighlightsBySlot(
+  it("highlights the same row index in followers when lock scroll is on", () => {
+    const main = [[15, "Omicron Inc", "ACTIVE", 3300.0, "2025-01-24"]];
+    const highlights = buildHighlightsBySlot(
       main,
-      [{ slot: 1, rows: [[16, "Pi NewCo", "ACTIVE", 50.0, "2025-01-25"]] }],
-      0
+      columns,
+      [{ slot: 1, rows: [], columns }],
+      0,
+      true
     );
-    expect(noMatch.get(1)).toBeUndefined();
+    expect(highlights.get(1)).toEqual(new Set([0]));
+  });
+
+  it("highlights follower rows with the same id when amount differs", () => {
+    const mainWith250 = [
+      [250, "Synthetic 250", "ACTIVE", 2500, "2025-02-20"],
+    ];
+    const amountDrift = buildHighlightsBySlot(
+      mainWith250,
+      columns,
+      [
+        {
+          slot: 2,
+          rows: [[250, "Synthetic 250", "ACTIVE", 2500.01, "2025-02-20"]],
+          columns,
+        },
+      ],
+      0,
+      false
+    );
+    expect(amountDrift.get(2)).toEqual(new Set([0]));
   });
 });

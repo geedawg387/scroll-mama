@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "properties": {
     "version": { "type": "integer", "const": 1 },
-    "provider": { "type": "string", "enum": ["file", "oracle"] },
+    "provider": { "type": "string", "enum": ["file", "oracle", "mysql"] },
     "queries": {
       "type": "array",
       "minItems": 1,

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo: Connection dialog — scroll-mama</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../../index.html">docs</a> / <a href="index.html">UX Demos</a> / Connection dialog</p>
+      <a class="app-link" href="http://localhost:5173" target="_blank" rel="noopener">Open app →</a>
+      <h1>Demo: Connection dialog</h1>
+      <p><strong>Goal:</strong> Exercise the Oracle and MySQL connection UI (mock — no real database).</p>
+      <p class="muted setup-note"><strong>Setup:</strong> If starting fresh, complete <a href="empty-state.html">Empty state</a>, <a href="add-sources.html">Add sources</a>, and <a href="run-query.html">Run query</a> first.</p>
+      <p>
+        <span class="req-id">FR1.1</span>
+        <span class="req-id">FR1.2</span>
+        <span class="req-id">NFR3.1</span>
+      </p>
+
+      <h2>Steps — Oracle</h2>
+      <ol class="demo-steps">
+        <li>Confirm toolbar shows <strong>Connect…</strong> and <strong>Provider: File (mock)</strong>.</li>
+        <li>Click <strong>Connect…</strong>. A modal opens titled <strong>Database connection</strong>.</li>
+        <li>Leave <strong>Database type</strong> on <strong>Oracle</strong>.</li>
+        <li>Leave all fields empty and click <strong>Connect to Oracle (mock)</strong>.</li>
+        <li>Error <strong>Fill in all connection fields.</strong> appears <em>inside the dialog</em>, not in the main toolbar.</li>
+        <li>Fill in sample values: Host <code>db.example.com</code>, Port <code>1521</code>, Service / SID <code>ORCL</code>, Username <code>demo</code>, Password <code>demo</code>.</li>
+        <li>Click <strong>Connect to Oracle (mock)</strong> again. Dialog closes.</li>
+        <li>Toolbar button reads <strong>Oracle connected</strong> (green style). Provider badge reads <strong>Provider: Oracle (mock)</strong>.</li>
+      </ol>
+
+      <h2>Steps — MySQL</h2>
+      <ol class="demo-steps">
+        <li>Click <strong>Oracle connected</strong> (or <strong>Connect…</strong>) to reopen the dialog.</li>
+        <li>Change <strong>Database type</strong> to <strong>MySQL</strong>. Port defaults to <code>3306</code>; other fields reset.</li>
+        <li>Fill in: Host <code>mysql.example.com</code>, Port <code>3306</code>, Database <code>app_db</code>, Username <code>demo</code>, Password <code>demo</code>.</li>
+        <li>Click <strong>Connect to MySQL (mock)</strong>. Dialog closes.</li>
+        <li>Toolbar reads <strong>MySQL connected</strong> and badge <strong>Provider: MySQL (mock)</strong>.</li>
+        <li>Data in panes is unchanged — mock mode does not switch data sources yet.</li>
+      </ol>
+
+      <div class="expected">
+        <h3>Expected result</h3>
+        <ul>
+          <li>Validation errors stay in the dialog; query/load errors use the toolbar.</li>
+          <li>Credentials are not persisted after page reload (runtime only).</li>
+          <li>Connect is labeled mock — no real database handshake.</li>
+          <li>Switching database type clears connection fields and uses the correct default port.</li>
+        </ul>
+      </div>
+
+      <h2>Troubleshooting</h2>
+      <p class="muted">Error in toolbar instead of dialog — refresh page to pick up latest UI build.</p>
+
+      <nav class="demo-nav">
+        <a href="lock-scroll.html">← Lock scroll</a>
+        <a href="keyboard-shortcuts.html">Next: Keyboard shortcuts →</a>
+      </nav>
+    </main>
+  </div>
+  <script src="../../assets/nav.js"></script>
+</body>
+</html>

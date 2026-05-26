@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo: Row highlight — scroll-mama</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../../index.html">docs</a> / <a href="index.html">UX Demos</a> / Row highlight</p>
+      <a class="app-link" href="http://localhost:5173" target="_blank" rel="noopener">Open app →</a>
+      <h1>Demo: Row highlight</h1>
+      <p><strong>Goal:</strong> Select a row in the main pane and see exact-match highlights in followers.</p>
+      <p class="muted setup-note"><strong>Setup:</strong> If starting fresh, complete <a href="empty-state.html">Empty state</a>, <a href="add-sources.html">Add sources</a>, and <a href="run-query.html">Run query</a> first.</p>
+      <p>
+        <span class="req-id">FR5.1</span>
+        <span class="req-id">FR5.2</span>
+        <span class="req-id">FR5.3</span>
+      </p>
+
+      <h2>Steps</h2>
+      <ol class="demo-steps">
+        <li>Select <strong>All Orders</strong> and <strong>All rows</strong>.</li>
+        <li>In <strong>Prod (main)</strong>, click the first data row: <strong>1, Acme Corp, ACTIVE, …</strong></li>
+        <li>Observe <strong>Staging</strong>, <strong>Shard A</strong>, and <strong>Post-migration</strong> — the matching Acme row turns <strong>yellow</strong>.</li>
+        <li><strong>Shard B</strong> also highlights Acme (4 columns match; no <code>updated_at</code> in that pane).</li>
+        <li>Click id <strong>15, Omicron Inc</strong> in Prod — highlights in Shard A and Post-migration, <strong>not</strong> Staging. Try id <strong>750</strong> — Shard A uses <strong>Acme Corp.</strong> (no match). Id <strong>825</strong> is Staging-only.</li>
+        <li>Click the same Prod row again to clear selection, or press <strong>Esc</strong> (click outside the SQL editor first).</li>
+      </ol>
+
+      <div class="expected">
+        <h3>Expected result</h3>
+        <ul>
+          <li>Selected main row uses blue background; matches use yellow highlight.</li>
+          <li>Matching is exact on all column values present in each pane (JSON row equality).</li>
+          <li>No network request on selection — highlights are client-side only.</li>
+        </ul>
+      </div>
+
+      <h2>Troubleshooting</h2>
+      <p class="muted">Cannot select rows — only the main (top) pane is clickable. No highlight — follower row values must match exactly (check status/amount columns).</p>
+
+      <nav class="demo-nav">
+        <a href="row-limit.html">← Row limit</a>
+        <a href="lock-scroll.html">Next: Lock scroll →</a>
+      </nav>
+    </main>
+  </div>
+  <script src="../../assets/nav.js"></script>
+</body>
+</html>

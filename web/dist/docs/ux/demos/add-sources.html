@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo: Add sources — scroll-mama</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../../index.html">docs</a> / <a href="index.html">UX Demos</a> / Add sources</p>
+      <a class="app-link" href="http://localhost:5173" target="_blank" rel="noopener">Open app →</a>
+      <h1>Demo: Add sources</h1>
+      <p><strong>Goal:</strong> Add the main source and up to four comparison sources using presets or fixture paths.</p>
+      <p><span class="req-id">FR3.1</span>
+        <span class="req-id">FR3.3</span></p>
+
+      <p class="muted setup-note"><strong>Setup:</strong> If starting fresh, complete <a href="empty-state.html">Empty state</a> first.</p>
+
+      <h2>Steps</h2>
+      <ol class="demo-steps">
+        <li>From the empty state, click <strong>Add main source</strong> — or <strong>Load full demo (5 sources)</strong> to skip setup.</li>
+        <li>In the dialog, keep preset <strong>Prod (main)</strong> and click <strong>Add source</strong>.</li>
+        <li>Confirm one pane appears with the MAIN badge and an <strong>Add comparison source</strong> card below.</li>
+        <li>Click the card and add <strong>Staging</strong> (optional path: <code>fixtures/table2/orders.csv</code>).</li>
+        <li>Add <strong>Shard A</strong>, <strong>Shard B</strong>, and <strong>Post-migration</strong> the same way.</li>
+        <li>From the 3rd source onward, mock file reads are deliberately slower (up to 10s for the 5th). Watch the <strong>Reading file N of M</strong> banner and Refresh button while data loads.</li>
+        <li>Confirm the toolbar badge shows <strong>5 source(s)</strong> and the add card disappears at five sources.</li>
+        <li>Try adding a duplicate preset — the dialog should show an error.</li>
+        <li>On any follower pane header, click <strong>Set as main</strong> — that source moves to the top and reloads as MAIN.</li>
+      </ol>
+
+      <div class="expected">
+        <h3>Expected result</h3>
+        <ul>
+          <li>Up to five sources; slot 0 is always main.</li>
+          <li>Each preset maps to fixtures/table1–5/orders.csv.</li>
+        </ul>
+      </div>
+
+      <h2>Troubleshooting</h2>
+      <p class="muted">Add card missing — you may already have five sources. Reset with a hard refresh.</p>
+
+      <nav class="demo-nav">
+        <a href="empty-state.html">← Empty state</a>
+        <a href="run-query.html">Next: Run query →</a>
+      </nav>
+    </main>
+  </div>
+  <script src="../../assets/nav.js"></script>
+</body>
+</html>

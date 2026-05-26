@@ -34,7 +34,7 @@ func validate(cfg *models.Config) error {
 	if cfg.Version != 1 {
 		return fmt.Errorf("unsupported config version %d", cfg.Version)
 	}
-	if cfg.Provider != "file" && cfg.Provider != "oracle" {
+	if cfg.Provider != "file" && cfg.Provider != "oracle" && cfg.Provider != "mysql" {
 		return fmt.Errorf("unsupported provider %q", cfg.Provider)
 	}
 	if len(cfg.Queries) == 0 {
@@ -54,6 +54,9 @@ func validate(cfg *models.Config) error {
 		seen[t.Slot] = true
 		if cfg.Provider == "file" && t.File == "" {
 			return fmt.Errorf("slot %d missing file path", t.Slot)
+		}
+		if (cfg.Provider == "oracle" || cfg.Provider == "mysql") && (t.Schema == "" || t.Table == "") {
+			return fmt.Errorf("slot %d missing schema/table for %s provider", t.Slot, cfg.Provider)
 		}
 	}
 	return nil

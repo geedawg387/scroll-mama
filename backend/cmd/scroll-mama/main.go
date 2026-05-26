@@ -14,7 +14,7 @@ import (
 	"github.com/scroll-mama/scroll-mama/backend/internal/provider"
 )
 
-const version = "0.2.0-mvp2"
+const version = "0.3.0-mvp4-prep"
 
 func main() {
 	if len(os.Args) < 2 {
@@ -36,7 +36,7 @@ func main() {
 func printUsage() {
 	fmt.Fprintf(os.Stderr, "Usage: scroll-mama <command>\n")
 	fmt.Fprintf(os.Stderr, "Commands:\n")
-	fmt.Fprintf(os.Stderr, "  serve    Start HTTP API (file provider)\n")
+	fmt.Fprintf(os.Stderr, "  serve    Start HTTP API\n")
 	fmt.Fprintf(os.Stderr, "  version  Print version\n")
 }
 
@@ -50,11 +50,11 @@ func runServe() {
 	if err != nil {
 		log.Fatalf("config: %v", err)
 	}
-	if cfg.Provider != "file" {
-		log.Fatalf("MVP 2 supports provider=file only (got %q)", cfg.Provider)
-	}
 
-	prov := &provider.FileProvider{Config: cfg, Root: root}
+	prov, err := provider.New(cfg, root)
+	if err != nil {
+		log.Fatalf("provider: %v", err)
+	}
 	srv := &api.Server{Provider: prov, Version: version}
 
 	r := chi.NewRouter()
@@ -70,7 +70,7 @@ func runServe() {
 		fmt.Fprintf(w, `{"service":"scroll-mama","version":%q,"health":"/api/health","queries":"/api/queries","execute":"/api/execute"}`, version)
 	})
 
-	log.Printf("scroll-mama %s listening on %s (config=%s, root=%s)", version, *addr, *configPath, root)
+	log.Printf("scroll-mama %s listening on %s (config=%s, provider=%s, root=%s)", version, *addr, *configPath, cfg.Provider, root)
 	if err := http.ListenAndServe(*addr, r); err != nil {
 		log.Fatal(err)
 	}

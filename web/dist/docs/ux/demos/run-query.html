@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo: Run query — scroll-mama</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../../index.html">docs</a> / <a href="index.html">UX Demos</a> / Run query</p>
+      <a class="app-link" href="http://localhost:5173" target="_blank" rel="noopener">Open app →</a>
+      <h1>Demo: Run query</h1>
+      <p><strong>Goal:</strong> Load data into all configured sources with a saved query.</p>
+      <p><span class="req-id">FR2.2</span>
+        <span class="req-id">FR7.1</span></p>
+
+      <p class="muted setup-note"><strong>Setup:</strong> If starting fresh, complete <a href="empty-state.html">Empty state</a>, <a href="add-sources.html">Add sources</a>, and <a href="run-query.html">Run query</a> first.</p>
+
+      <h2>Steps</h2>
+      <ol class="demo-steps">
+        <li>With five sources configured, open the <strong>Query</strong> dropdown (now enabled).</li>
+        <li>Select <strong>Active Orders</strong> if not already selected.</li>
+        <li>Click <strong>Refresh</strong> (or wait for auto-load after the last source was added).</li>
+        <li>Confirm all five panes show column headers and rows.</li>
+        <li>On Prod (main), confirm the truncation banner: <strong>Showing 1,000 of …</strong> with default row limit.</li>
+      </ol>
+
+      <div class="expected">
+        <h3>Expected result</h3>
+        <ul>
+          <li>All configured panes populate from mock datasets.</li>
+          <li>SQL editor shows the query SQL and is editable after the first load.</li>
+        </ul>
+      </div>
+
+      <nav class="demo-nav">
+        <a href="add-sources.html">← Add sources</a>
+        <a href="five-pane-layout.html">Next: Five-pane layout →</a>
+      </nav>
+    </main>
+  </div>
+  <script src="../../assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Providers — scroll-mama</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../index.html">docs</a> / Architecture / Data Providers</p>
+      <h1>Data Providers</h1>
+
+      <h2>Interface</h2>
+      <pre><code>type DataProvider interface {
+    ListQueries() []QueryMeta
+    Execute(ctx context.Context, req ExecuteRequest) (*ExecuteResponse, error)
+}</code></pre>
+
+      <h2>File provider (MVP 2–3)</h2>
+      <p><span class="badge mvp">MVP 2</span> Loads CSV from paths in config; returns tabular JSON per slot. <strong>Implemented.</strong></p>
+      <p><span class="badge mvp">MVP 3</span> Imports each CSV into in-memory SQLite (table alias <code>t</code>), runs user SQL with SELECT-only guard.</p>
+
+      <h2>Oracle provider (MVP 4)</h2>
+      <p>Connects with runtime credentials; executes same SQL against schema/table per slot. Credentials never logged or persisted.</p>
+      <p>Driver target: <code>godror</code> (see <a href="node-fallback.html">Node fallback</a> if OCI blocks Windows/CI).</p>
+      <p><strong>Status:</strong> Config + API scaffold; execute returns not-implemented until driver wiring lands.</p>
+
+      <h2>MySQL provider (MVP 4)</h2>
+      <p>Same contract as Oracle — runtime credentials, schema/table per slot, SELECT-only guard on user SQL.</p>
+      <p>Driver target: <code>github.com/go-sql-driver/mysql</code>.</p>
+      <p><strong>Status:</strong> Config + API scaffold; execute returns not-implemented until driver wiring lands.</p>
+
+      <h2>Config examples</h2>
+      <ul>
+        <li><code>docs/config/examples/example-oracle.yaml</code></li>
+        <li><code>docs/config/examples/example-mysql.yaml</code></li>
+      </ul>
+
+      <h2>Fixtures (MVP 0)</h2>
+      <p>Five CSV files under <code>fixtures/table1/</code> … <code>table5/</code> with overlapping rows for highlight testing in later MVPs.</p>
+    </main>
+  </div>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>

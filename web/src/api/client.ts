@@ -1,10 +1,7 @@
+import type { QueryMeta } from "../types/query";
 import type { RowLimitMode, TableResult } from "../types/tableResult";
 
-export interface QueryMeta {
-  id: string;
-  name: string;
-  sql: string;
-}
+export type { QueryMeta };
 
 export interface ExecuteResponse {
   tables: TableResult[];

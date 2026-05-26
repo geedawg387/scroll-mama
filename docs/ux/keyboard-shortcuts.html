@@ -11,18 +11,26 @@
     <aside class="sidebar"><div id="sidebar-nav"></div></aside>
     <main>
       <p class="breadcrumb"><a href="../index.html">docs</a> / UX / Keyboard</p>
-      <h1>Keyboard Shortcuts <span class="badge">MVP 5</span></h1>
-      <p class="muted">Stub for MVP 0. Full shortcuts implemented in MVP 5.</p>
+      <h1>Keyboard Shortcuts</h1>
+      <p>
+        Implemented in the mock web UI. Hands-on steps:
+        <a href="demos/keyboard-shortcuts.html">Keyboard shortcuts demo →</a>
+      </p>
+      <p class="muted">
+        Shortcuts do not fire while focus is in the SQL editor or other inputs.
+        Click a pane or empty area first.
+      </p>
       <table>
         <thead><tr><th>Key</th><th>Action</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td><code>R</code></td><td>Refresh query</td><td>Planned</td></tr>
-          <tr><td><code>L</code></td><td>Toggle lock scroll</td><td>Planned</td></tr>
-          <tr><td><code>↑ / ↓</code></td><td>Move row selection</td><td>Planned</td></tr>
-          <tr><td><code>1–5</code></td><td>Focus pane</td><td>Planned</td></tr>
-          <tr><td><code>Esc</code></td><td>Clear selection</td><td>Planned</td></tr>
+          <tr><td><code>R</code></td><td>Refresh query</td><td>Implemented (mock UI)</td></tr>
+          <tr><td><code>L</code></td><td>Toggle lock scroll</td><td>Implemented (mock UI)</td></tr>
+          <tr><td><code>↑ / ↓</code></td><td>Move row selection in main pane</td><td>Implemented (mock UI)</td></tr>
+          <tr><td><code>1–5</code></td><td>Focus pane (slot 0–4)</td><td>Implemented (mock UI)</td></tr>
+          <tr><td><code>Esc</code></td><td>Clear row selection</td><td>Implemented (mock UI)</td></tr>
         </tbody>
       </table>
+      <p><span class="req-id">NFR2.1</span></p>
     </main>
   </div>
   <script src="../assets/nav.js"></script>

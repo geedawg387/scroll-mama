@@ -9,7 +9,7 @@ import (
 )
 
 type Server struct {
-	Provider *provider.FileProvider
+	Provider provider.DataProvider
 	Version  string
 }
 

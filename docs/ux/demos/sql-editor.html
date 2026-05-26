@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo: SQL editor — scroll-mama</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../../index.html">docs</a> / <a href="index.html">UX Demos</a> / SQL editor</p>
+      <a class="app-link" href="http://localhost:5173" target="_blank" rel="noopener">Open app →</a>
+      <h1>Demo: SQL editor</h1>
+      <p><strong>Goal:</strong> Edit SQL in the UI and apply it to all panes on refresh (mock executor).</p>
+      <p class="muted setup-note"><strong>Setup:</strong> If starting fresh, complete <a href="empty-state.html">Empty state</a>, <a href="add-sources.html">Add sources</a>, and <a href="run-query.html">Run query</a> first.</p>
+      <p>
+        <span class="req-id">FR2.3</span>
+        <span class="req-id">FR2.4</span>
+        <span class="req-id">FR7.1</span>
+      </p>
+
+      <h2>Steps</h2>
+      <ol class="demo-steps">
+        <li>Select <strong>All Orders</strong> from the query dropdown so Staging starts with 15 rows.</li>
+        <li>In the <strong>SQL</strong> textarea, replace the text with:
+          <pre><code>SELECT * FROM t WHERE status = 'PENDING' ORDER BY id</code></pre>
+        </li>
+        <li>Click <strong>Refresh</strong> (do not change the query dropdown).</li>
+        <li>Check Staging: only pending rows remain (4 rows — ids 3, 7, 10, 14).</li>
+        <li>Change SQL to filter ACTIVE instead:
+          <pre><code>SELECT * FROM t WHERE status = 'ACTIVE' ORDER BY id</code></pre>
+          and click <strong>Refresh</strong> again. Staging returns to ~9 ACTIVE rows.</li>
+        <li>Optional: try invalid SQL such as <code>DELETE FROM t</code> and refresh — toolbar should show a destructive-SQL error.</li>
+      </ol>
+
+      <div class="expected">
+        <h3>Expected result</h3>
+        <ul>
+          <li>Mock executor applies simple <code>WHERE status = '…'</code> and <code>ORDER BY id</code> on every pane.</li>
+          <li>All five panes update together after Refresh.</li>
+          <li>Non-SELECT statements are rejected with an error message.</li>
+        </ul>
+      </div>
+
+      <h2>Troubleshooting</h2>
+      <p class="muted">SQL editor disabled — wait for loading to finish. Filter has no effect — click Refresh after editing; changing the dropdown alone resets SQL to the saved query.</p>
+
+      <nav class="demo-nav">
+        <a href="query-selector.html">← Query selector</a>
+        <a href="row-limit.html">Next: Row limit →</a>
+      </nav>
+    </main>
+  </div>
+  <script src="../../assets/nav.js"></script>
+</body>
+</html>

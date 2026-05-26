@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo scenario index — scroll-mama</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../../index.html">docs</a> / <a href="index.html">UX Demos</a> / Scenario index</p>
+      <a class="app-link" href="http://localhost:5173" target="_blank" rel="noopener">Open app →</a>
+      <h1>Demo scenario index</h1>
+      <p>Key row ids for QA within the default <strong>1,000 row</strong> limit. Use <strong>All Orders</strong> unless noted.</p>
+
+      <table>
+        <thead><tr><th>Id / range</th><th>Scenario</th><th>Profiles</th></tr></thead>
+        <tbody>
+          <tr><td>15</td><td>Omicron missing in Staging</td><td>prod, staging</td></tr>
+          <tr><td>16</td><td>Prod Synthetic 16 vs Staging Pi NewCo</td><td>prod, staging</td></tr>
+          <tr><td>100–199</td><td>Staging drops every 10th id</td><td>staging</td></tr>
+          <tr><td>200–299</td><td>Shard A amount +0.01 drift</td><td>prod, shard_a</td></tr>
+          <tr><td>400–499</td><td>Shard B even ids → PENDING</td><td>shard_b</td></tr>
+          <tr><td>500–599</td><td>Shard A updated_at +1 day</td><td>prod, shard_a</td></tr>
+          <tr><td>600–699</td><td>Shard A even ids only</td><td>shard_a</td></tr>
+          <tr><td>750</td><td>Shard A customer spelling drift</td><td>shard_a</td></tr>
+          <tr><td>800–850</td><td>Staging-only rows</td><td>staging</td></tr>
+          <tr><td>900–950</td><td>Prod-only rows</td><td>prod</td></tr>
+          <tr><td>99</td><td>Post-migration Migrated Row</td><td>post_migration</td></tr>
+          <tr><td>20 / 21</td><td>Shard A / Shard B exclusive rows</td><td>shard_a, shard_b</td></tr>
+        </tbody>
+      </table>
+
+      <p class="muted">Shard B uses four columns (no <code>updated_at</code>) — missing/extra columns highlight orange on every row when lock scroll is on.</p>
+
+      <nav class="demo-nav">
+        <a href="index.html">← Hub</a>
+        <a href="row-highlight.html">Row highlight demo →</a>
+      </nav>
+    </main>
+  </div>
+  <script src="../../assets/nav.js"></script>
+</body>
+</html>

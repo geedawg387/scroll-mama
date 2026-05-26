@@ -1,0 +1,105 @@
+openapi: 3.0.3
+info:
+  title: scroll-mama API
+  version: 0.1.0
+  description: Central backend for query execution (MVP 2+)
+
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+
+  /api/queries:
+    get:
+      summary: List queries from config
+      responses:
+        "200":
+          description: Query list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  queries:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/QueryMeta"
+
+  /api/execute:
+    post:
+      summary: Execute SQL across 5 table slots
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExecuteRequest"
+      responses:
+        "200":
+          description: Results for 5 slots
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExecuteResponse"
+
+components:
+  schemas:
+    QueryMeta:
+      type: object
+      required: [id, name, sql]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        sql: { type: string }
+
+    ExecuteRequest:
+      type: object
+      properties:
+        queryId: { type: string }
+        sql: { type: string }
+        rowLimit: { type: integer, minimum: 0 }
+        credentials:
+          type: object
+          description: Runtime only; never stored
+          properties:
+            host: { type: string }
+            port: { type: integer }
+            service: { type: string }
+            username: { type: string }
+            password: { type: string }
+
+    TableResult:
+      type: object
+      required: [slot, label, columns, rows, totalRowCount, truncated]
+      properties:
+        slot: { type: integer }
+        label: { type: string }
+        columns:
+          type: array
+          items: { type: string }
+        rows:
+          type: array
+          items:
+            type: array
+            items: {}
+        totalRowCount: { type: integer }
+        truncated: { type: boolean }
+
+    ExecuteResponse:
+      type: object
+      properties:
+        tables:
+          type: array
+          items:
+            $ref: "#/components/schemas/TableResult"

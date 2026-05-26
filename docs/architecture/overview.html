@@ -16,14 +16,14 @@
       <h2>Components</h2>
       <ul>
         <li><strong>Web UI</strong> — React + Vite; 5-pane grid, scroll lock, row highlight.</li>
-        <li><strong>Desktop</strong> — Tauri shell (MVP 7) embedding web + Go sidecar.</li>
+        <li><strong>Desktop</strong> — Tauri shell — deferred (scaffold in <code>desktop/</code>).</li>
         <li><strong>Go backend</strong> — REST API, query service, pluggable data providers.</li>
-        <li><strong>CLI</strong> — Script mode (cobra) and TUI (bubbletea) in MVP 6.</li>
+        <li><strong>CLI</strong> — Script mode (cobra) and TUI (bubbletea) — deferred.</li>
       </ul>
 
       <h2>Data flow</h2>
       <pre><code>Client → POST /api/execute { sql, rowLimit, credentials? }
-       → QueryService → DataProvider (file | oracle)
+       → QueryService → DataProvider (file | oracle | mysql)
        → []TableResult (5 slots)
 Client holds results; backend stateless.</code></pre>
 
@@ -33,7 +33,7 @@ Client holds results; backend stateless.</code></pre>
         <tbody>
           <tr><td>2</td><td>File — load CSV fixtures</td></tr>
           <tr><td>3</td><td>File + in-memory SQLite per slot</td></tr>
-          <tr><td>4</td><td>Oracle via godror</td></tr>
+          <tr><td>4</td><td>Oracle via godror, MySQL via go-sql-driver</td></tr>
         </tbody>
       </table>
 

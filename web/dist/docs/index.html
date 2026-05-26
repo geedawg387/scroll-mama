@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>scroll-mama — Documentation</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="index.html">docs</a> / Overview</p>
+      <h1>scroll-mama <span class="badge mvp">Mock UI · MVP 4 prep</span></h1>
+      <p>
+        Lightweight DevSecOps tool: run the same user-defined SQL across up to 5 tables,
+        view results in independently scrollable panes, and highlight matching rows from the main table.
+      </p>
+      <p class="muted">
+        All product documentation is <strong>HTML only</strong> under <code>docs/</code>
+        (no Markdown). Repo entry: <code>index.html</code> → this page.
+      </p>
+
+      <h2>MVP status</h2>
+      <ul class="checklist">
+        <li class="done">MVP 0 — Foundation (docs, fixtures, scaffolds) ✓</li>
+        <li class="done">MVP 1 — Web UI with mock data ✓</li>
+        <li class="done">MVP 2 — Go backend + file/CSV provider ✓</li>
+        <li class="done">Mock UI — add sources, diff highlight, lock scroll, SQL editor, demos ✓</li>
+        <li>MVP 3 — Live SQL + SQLite-over-files (backend)</li>
+        <li>MVP 4 — Oracle + MySQL providers (connection UI + backend scaffold)</li>
+        <li>MVP 5 — Keyboard UX + polish</li>
+        <li class="muted">Deferred — CLI (script + TUI), Desktop (Tauri)</li>
+      </ul>
+
+      <h2>Quick start (PowerShell)</h2>
+      <pre><code>pip install -r scripts\requirements.txt
+powershell -File scripts\verify.ps1
+powershell -File scripts\docs.ps1
+powershell -File scripts\dev-backend.ps1
+powershell -File scripts\dev-web.ps1</code></pre>
+      <p><a href="dev-environment.html">Dev Environment</a> (toolchain + npm TLS help)</p>
+      <p>Plan notebook: <code>scroll-mama-plan.ipynb</code> at repo root.</p>
+
+      <h2>Project layout</h2>
+      <pre><code>docs/          HTML documentation (this site)
+docs/ux/demos/ Step-by-step mock UI walkthroughs
+fixtures/      Sample CSV data (5 table slots)
+config/        YAML configuration
+web/           React + Vite frontend (mock mode default)
+backend/       Go API service
+desktop/       Tauri shell scaffold (deferred)
+scroll-mama-plan.ipynb</code></pre>
+
+      <h2>Documentation sections</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Requirements</h3>
+          <p>Functional and non-functional requirements (FR/NFR).</p>
+          <a href="requirements/hrd.html">HRD →</a>
+        </div>
+        <div class="card">
+          <h3>Architecture</h3>
+          <p>Components, providers, deployment.</p>
+          <a href="architecture/overview.html">Overview →</a>
+        </div>
+        <div class="card">
+          <h3>Use cases</h3>
+          <p>Eight comparison scenarios.</p>
+          <a href="use-cases/index.html">Scenarios →</a>
+        </div>
+        <div class="card">
+          <h3>Best practices</h3>
+          <p>Security, performance, DevSecOps.</p>
+          <a href="best-practices/index.html">Index →</a>
+        </div>
+        <div class="card">
+          <h3>Dev environment</h3>
+          <p>Your installed tools and PowerShell scripts.</p>
+          <a href="dev-environment.html">Toolchain →</a>
+        </div>
+        <div class="card">
+          <h3>UI demos</h3>
+          <p>Step-by-step walkthroughs for each mock UI area.</p>
+          <a href="ux/demos/index.html">Follow demos →</a>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="assets/nav.js"></script>
+</body>
+</html>

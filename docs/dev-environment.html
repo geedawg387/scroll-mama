@@ -23,8 +23,9 @@
         <tbody>
           <tr><td>PowerShell</td><td>All scripts under <code>scripts/</code></td><td><code>$PSVersionTable.PSVersion</code></td></tr>
           <tr><td>Python 3</td><td>Config validation (YAML + JSON Schema)</td><td><code>python --version</code></td></tr>
-          <tr><td>Go 1.22+</td><td>Backend API, tests, CLI (later MVPs)</td><td><code>go version</code></td></tr>
+          <tr><td>Go 1.22+</td><td>Backend API and tests</td><td><code>go version</code></td></tr>
           <tr><td>Node.js + npm</td><td>Web UI (Vite / React)</td><td><code>node --version</code></td></tr>
+          <tr><td>Rust (rustup)</td><td>Desktop shell scaffold only <span class="muted">(deferred)</span></td><td><code>rustc --version</code></td></tr>
           <tr><td>Git</td><td>Version control</td><td><code>git --version</code></td></tr>
           <tr><td>Browser</td><td>HTML docs + web UI</td><td>—</td></tr>
         </tbody>
@@ -39,8 +40,9 @@
         <tbody>
           <tr><td>Verify project</td><td><code>powershell -File scripts\verify.ps1</code></td></tr>
           <tr><td>Serve HTML docs</td><td><code>powershell -File scripts\docs.ps1</code></td></tr>
-          <tr><td>Backend API</td><td><code>powershell -File scripts\dev-backend.ps1</code></td></tr>
-          <tr><td>Web dev server</td><td><code>powershell -File scripts\dev-web.ps1</code></td></tr>
+          <tr><td>Web dev server (mock UI)</td><td><code>powershell -File scripts\dev-web.ps1</code></td></tr>
+          <tr><td>Backend API (file provider)</td><td><code>powershell -File scripts\dev-backend.ps1</code></td></tr>
+          <tr><td>Desktop app <span class="muted">(deferred)</span></td><td><code>powershell -File scripts\dev-desktop.ps1</code></td></tr>
           <tr><td>Validate config only</td><td><code>python scripts\validate_config.py config\example.yaml docs\config\schema.json</code></td></tr>
         </tbody>
       </table>
@@ -56,6 +58,13 @@
         <li>Until certs are fixed, use the committed <code>web/dist/</code> build or <code>npm install --strict-ssl false</code> per your security policy</li>
       </ul>
       <p class="muted">Avoid <code>strict-ssl false</code> unless your security team allows it.</p>
+
+      <h2>Desktop (Tauri) — deferred</h2>
+      <p class="muted">
+        A scaffold exists under <code>desktop/</code> (Tauri 2 + Go sidecar). CLI and desktop are
+        out of scope until Oracle/MySQL providers and keyboard polish land. Do not block web work on Rust/npm TLS setup.
+      </p>
+      <p class="muted">When resumed: install Rust, run <code>scripts\build-sidecar.ps1</code>, then <code>scripts\dev-desktop.ps1</code>.</p>
 
       <h2>Optional: Makefile</h2>
       <p class="muted">

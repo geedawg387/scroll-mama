@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo: Five-pane layout — scroll-mama</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../../index.html">docs</a> / <a href="index.html">UX Demos</a> / Five-pane layout</p>
+      <a class="app-link" href="http://localhost:5173" target="_blank" rel="noopener">Open app →</a>
+      <h1>Demo: Five-pane layout</h1>
+      <p><strong>Goal:</strong> Learn the stacked comparator layout and which pane is main.</p>
+      <p class="muted setup-note"><strong>Setup:</strong> If starting fresh, complete <a href="empty-state.html">Empty state</a>, <a href="add-sources.html">Add sources</a>, and <a href="run-query.html">Run query</a> first.</p>
+      <p>
+        <span class="req-id">FR3.1</span>
+        <span class="req-id">FR3.2</span>
+        <span class="req-id">FR3.3</span>
+      </p>
+
+      <h2>Steps</h2>
+      <ol class="demo-steps">
+        <li>With five sources loaded (see setup demos), scroll through the pane stack.</li>
+        <li>Confirm the toolbar badge reads <strong>Provider: File (mock) · 5 source(s)</strong>.</li>
+        <li>Scroll down through the five panes. Read each pane header label from top to bottom.</li>
+        <li>On the top pane, find the blue <strong>MAIN</strong> badge next to <strong>Prod (main)</strong>.</li>
+        <li>Note the blue left border on the main pane — it marks slot 0 as the comparison anchor.</li>
+        <li>Confirm the remaining panes (in order): <strong>Staging</strong>, <strong>Shard A</strong>, <strong>Shard B</strong>, <strong>Post-migration</strong>.</li>
+      </ol>
+
+      <div class="expected">
+        <h3>Expected result</h3>
+        <ul>
+          <li>Exactly five data panes, each with column headers and scrollable rows.</li>
+          <li>Top pane is <strong>Prod (main)</strong> with MAIN badge; others have no MAIN badge.</li>
+          <li>Default query <strong>Active Orders</strong> is selected; Prod shows many rows (up to 1,000 with truncation).</li>
+        </ul>
+      </div>
+
+      <h2>Troubleshooting</h2>
+      <p class="muted">Blank page or “No data loaded” — refresh the browser. Port error — stop other Vite processes and rerun <code>dev-web.ps1</code>.</p>
+
+      <nav class="demo-nav">
+        <a href="run-query.html">← Run query</a>
+        <a href="query-selector.html">Next: Query selector →</a>
+      </nav>
+    </main>
+  </div>
+  <script src="../../assets/nav.js"></script>
+</body>
+</html>

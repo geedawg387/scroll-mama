@@ -18,6 +18,8 @@ interface VirtualGridProps {
   mainRowCount: number;
   isMain: boolean;
   highlightedIndices: Set<number>;
+  diffCellsByRow?: Map<number, Set<string>>;
+  missingRowIndices?: Set<number>;
   selectedMainIndex: number | null;
   onSelectMainRow: (index: number | null) => void;
   onMainScroll?: (top: number, left: number) => void;
@@ -37,6 +39,8 @@ export function VirtualGrid({
   mainRowCount,
   isMain,
   highlightedIndices,
+  diffCellsByRow,
+  missingRowIndices,
   selectedMainIndex,
   onSelectMainRow,
   onMainScroll,
@@ -115,14 +119,17 @@ export function VirtualGrid({
       >
         {rowVirtualizer.getVirtualItems().map((virtualRow) => {
           const rowIndex = virtualRow.index;
-          const isPadRow = isPaddingRow(rowIndex, rows.length, lockEnabled);
+          const isGapRow = missingRowIndices?.has(rowIndex) ?? false;
+          const isPadRow =
+            !isGapRow &&
+            isPaddingRow(rowIndex, rows.length, lockEnabled);
           const dataRow = isPadRow ? null : rows[rowIndex];
           const isSelected = isMain && selectedMainIndex === rowIndex;
           const isHighlighted = highlightedIndices.has(rowIndex);
           const rowClass = [
             "grid-row",
             rowIndex % 2 === 0 ? "zebra-even" : "zebra-odd",
-            isPadRow ? "padding-row" : "",
+            isGapRow || isPadRow ? "padding-row" : "",
             isSelected ? "selected" : "",
             isHighlighted ? "highlighted" : "",
           ]
@@ -142,7 +149,7 @@ export function VirtualGrid({
                 transform: `translateY(${virtualRow.start}px)`,
               }}
               onClick={() => {
-                if (!isMain || isPadRow) {
+                if (!isMain || isPadRow || isGapRow) {
                   return;
                 }
                 if (selectedMainIndex === rowIndex) {
@@ -165,10 +172,23 @@ export function VirtualGrid({
                     cellValue = formatCell(dataRow[dataColIndex]);
                   }
                 }
+                const isMissingData =
+                  isGapRow ||
+                  (diffCellsByRow?.get(rowIndex)?.has(col) ?? false);
+                const isDiffCell = !isMain && !isPadRow && isMissingData;
                 return (
                   <div
                     key={`${rowIndex}-${col}`}
-                    className={`grid-cell ${isPadCol || isPadRow ? "padding-cell" : ""}`}
+                    className={[
+                      "grid-cell",
+                      (isPadCol || isPadRow || isGapRow) && !isDiffCell
+                        ? "padding-cell"
+                        : "",
+                      isDiffCell ? "diff-cell" : "",
+                      isGapRow && isDiffCell ? "missing-cell" : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
                     style={{ width: COL_WIDTH }}
                     title={col}
                   >

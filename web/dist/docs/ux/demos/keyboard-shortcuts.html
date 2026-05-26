@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo: Keyboard shortcuts — scroll-mama</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../../index.html">docs</a> / <a href="index.html">UX Demos</a> / Keyboard shortcuts</p>
+      <a class="app-link" href="http://localhost:5173" target="_blank" rel="noopener">Open app →</a>
+      <h1>Demo: Keyboard shortcuts</h1>
+      <p><strong>Goal:</strong> Operate the comparator without the mouse (except focusing the app).</p>
+      <p class="muted setup-note"><strong>Setup:</strong> If starting fresh, complete <a href="empty-state.html">Empty state</a>, <a href="add-sources.html">Add sources</a>, and <a href="run-query.html">Run query</a> first.</p>
+      <p><span class="req-id">NFR2.1</span></p>
+      <p class="muted">Shortcuts are ignored while focus is in the SQL textarea or other inputs. Click a pane header or empty area first.</p>
+
+      <h2>Steps</h2>
+      <ol class="demo-steps">
+        <li>Click the <strong>Prod (main)</strong> pane header so focus is not in the SQL editor.</li>
+        <li>Press <strong>R</strong> — data reloads (same as Refresh button); selection clears.</li>
+        <li>Press <strong>L</strong> — lock scrolling toggles on/off; watch the checkbox in the toolbar.</li>
+        <li>Press <strong>↓</strong> then <strong>↑</strong> — row selection moves in Prod (blue highlight).</li>
+        <li>Press <strong>3</strong> — Shard A pane header gets focus underline (pane focus indicator).</li>
+        <li>Press <strong>1</strong> — focus returns to Prod (main) pane.</li>
+        <li>Press <strong>Esc</strong> — row selection clears; yellow match highlights disappear.</li>
+      </ol>
+
+      <div class="expected">
+        <h3>Expected result</h3>
+        <ul>
+          <li><code>R</code> refresh · <code>L</code> lock · <code>↑/↓</code> row · <code>1–5</code> pane focus · <code>Esc</code> clear — all work without Ctrl/Alt.</li>
+          <li>Typing in SQL editor does not trigger shortcuts.</li>
+        </ul>
+      </div>
+
+      <h2>Reference</h2>
+      <p>Full shortcut table: <a href="../keyboard-shortcuts.html">Keyboard Shortcuts</a> (reference doc).</p>
+
+      <h2>Troubleshooting</h2>
+      <p class="muted"><code>R</code> does nothing in SQL box — click outside editor first. Browser may capture <code>1–5</code> if focus is wrong.</p>
+
+      <nav class="demo-nav">
+        <a href="connection-dialog.html">← Connection dialog</a>
+        <a href="index.html">Back to hub →</a>
+      </nav>
+    </main>
+  </div>
+  <script src="../../assets/nav.js"></script>
+</body>
+</html>

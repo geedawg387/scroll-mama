@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Architecture Overview — scroll-mama</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../index.html">docs</a> / Architecture / Overview</p>
+      <h1>Architecture Overview</h1>
+
+      <h2>Components</h2>
+      <ul>
+        <li><strong>Web UI</strong> — React + Vite; 5-pane grid, scroll lock, row highlight.</li>
+        <li><strong>Desktop</strong> — Tauri shell — deferred (scaffold in <code>desktop/</code>).</li>
+        <li><strong>Go backend</strong> — REST API, query service, pluggable data providers.</li>
+        <li><strong>CLI</strong> — Script mode (cobra) and TUI (bubbletea) — deferred.</li>
+      </ul>
+
+      <h2>Data flow</h2>
+      <pre><code>Client → POST /api/execute { sql, rowLimit, credentials? }
+       → QueryService → DataProvider (file | oracle | mysql)
+       → []TableResult (5 slots)
+Client holds results; backend stateless.</code></pre>
+
+      <h2>Provider roadmap</h2>
+      <table>
+        <thead><tr><th>MVP</th><th>Provider</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>File — load CSV fixtures</td></tr>
+          <tr><td>3</td><td>File + in-memory SQLite per slot</td></tr>
+          <tr><td>4</td><td>Oracle via godror, MySQL via go-sql-driver</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Local development (Windows)</h2>
+      <p>Run via <code>scripts\*.ps1</code> — see <a href="../dev-environment.html">Dev Environment</a>.</p>
+      <ul>
+        <li>Backend: <code>go run ./cmd/scroll-mama serve</code> (or <code>scripts\dev-backend.ps1</code>)</li>
+        <li>Web: <code>npm run dev</code> in <code>web/</code> (or <code>scripts\dev-web.ps1</code>)</li>
+        <li>Docs: <code>python -m http.server</code> in <code>docs/</code> (or <code>scripts\docs.ps1</code>)</li>
+      </ul>
+
+      <h2>Deployment</h2>
+      <ul>
+        <li>Backend: single Go binary (<code>scroll-mama serve</code>).</li>
+        <li>Web: static files from <code>web/dist</code> or Vite dev proxy.</li>
+        <li>Docs: static HTML under <code>docs/</code>.</li>
+      </ul>
+
+      <p>See also <a href="data-providers.html">Data Providers</a> and <a href="node-fallback.html">Node Fallback</a>.</p>
+    </main>
+  </div>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>

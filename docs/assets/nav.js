@@ -42,7 +42,11 @@
     },
     {
       section: "UX",
-      items: [{ href: prefix + "ux/keyboard-shortcuts.html", label: "Keyboard Shortcuts", match: "keyboard-shortcuts" }],
+      items: [
+        { href: prefix + "ux/demos/index.html", label: "UI Demos", match: "ux/demos" },
+        { href: prefix + "ux/demos/demo-scenarios.html", label: "Demo Scenarios", match: "demo-scenarios" },
+        { href: prefix + "ux/keyboard-shortcuts.html", label: "Keyboard Shortcuts", match: "keyboard-shortcuts" },
+      ],
     },
   ];
 

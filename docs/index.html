@@ -11,7 +11,7 @@
     <aside class="sidebar"><div id="sidebar-nav"></div></aside>
     <main>
       <p class="breadcrumb"><a href="index.html">docs</a> / Overview</p>
-      <h1>scroll-mama <span class="badge mvp">MVP 2 complete</span></h1>
+      <h1>scroll-mama <span class="badge mvp">Mock UI · MVP 4 prep</span></h1>
       <p>
         Lightweight DevSecOps tool: run the same user-defined SQL across up to 5 tables,
         view results in independently scrollable panes, and highlight matching rows from the main table.
@@ -26,11 +26,11 @@
         <li class="done">MVP 0 — Foundation (docs, fixtures, scaffolds) ✓</li>
         <li class="done">MVP 1 — Web UI with mock data ✓</li>
         <li class="done">MVP 2 — Go backend + file/CSV provider ✓</li>
-        <li>MVP 3 — Live SQL + SQLite-over-files</li>
-        <li>MVP 4 — Oracle provider</li>
+        <li class="done">Mock UI — add sources, diff highlight, lock scroll, SQL editor, demos ✓</li>
+        <li>MVP 3 — Live SQL + SQLite-over-files (backend)</li>
+        <li>MVP 4 — Oracle + MySQL providers (connection UI + backend scaffold)</li>
         <li>MVP 5 — Keyboard UX + polish</li>
-        <li>MVP 6 — CLI (script + TUI)</li>
-        <li>MVP 7 — Desktop (Tauri)</li>
+        <li class="muted">Deferred — CLI (script + TUI), Desktop (Tauri)</li>
       </ul>
 
       <h2>Quick start (PowerShell)</h2>
@@ -44,10 +44,12 @@ powershell -File scripts\dev-web.ps1</code></pre>
 
       <h2>Project layout</h2>
       <pre><code>docs/          HTML documentation (this site)
+docs/ux/demos/ Step-by-step mock UI walkthroughs
 fixtures/      Sample CSV data (5 table slots)
 config/        YAML configuration
-web/           React + Vite frontend
+web/           React + Vite frontend (mock mode default)
 backend/       Go API service
+desktop/       Tauri shell scaffold (deferred)
 scroll-mama-plan.ipynb</code></pre>
 
       <h2>Documentation sections</h2>
@@ -76,6 +78,11 @@ scroll-mama-plan.ipynb</code></pre>
           <h3>Dev environment</h3>
           <p>Your installed tools and PowerShell scripts.</p>
           <a href="dev-environment.html">Toolchain →</a>
+        </div>
+        <div class="card">
+          <h3>UI demos</h3>
+          <p>Step-by-step walkthroughs for each mock UI area.</p>
+          <a href="ux/demos/index.html">Follow demos →</a>
         </div>
       </div>
     </main>

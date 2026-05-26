@@ -1,25 +1,34 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useScrollLock } from "../context/ScrollLockContext";
+import { alignFollowerRowsToMain } from "../lib/rowAlign";
 import { getEffectiveColumns } from "../lib/scrollSync";
 import type { TableResult } from "../types/tableResult";
 import { COL_WIDTH, VirtualGrid } from "./VirtualGrid";
 
 interface TablePaneProps {
   table: TableResult;
+  mainRows: unknown[][];
   mainColumns: string[];
   mainRowCount: number;
   highlightedIndices: Set<number>;
+  diffCellsByRow?: Map<number, Set<string>>;
   selectedMainIndex: number | null;
   onSelectMainRow: (index: number | null) => void;
+  onSetAsMain?: () => void;
+  focused?: boolean;
 }
 
 export function TablePane({
   table,
+  mainRows,
   mainColumns,
   mainRowCount,
   highlightedIndices,
+  diffCellsByRow,
   selectedMainIndex,
   onSelectMainRow,
+  onSetAsMain,
+  focused = false,
 }: TablePaneProps) {
   const { lockEnabled, scrollLeft } = useScrollLock();
   const headerScrollRef = useRef<HTMLDivElement>(null);
@@ -29,6 +38,32 @@ export function TablePane({
     table.columns,
     lockEnabled
   );
+
+  const { displayRows, missingRowIndices } = useMemo(() => {
+    if (!lockEnabled || isMain) {
+      return {
+        displayRows: table.rows,
+        missingRowIndices: undefined as Set<number> | undefined,
+      };
+    }
+    const aligned = alignFollowerRowsToMain(
+      mainRows,
+      mainColumns,
+      table.rows,
+      table.columns
+    );
+    return {
+      displayRows: aligned.rows,
+      missingRowIndices: aligned.missingIndices,
+    };
+  }, [
+    isMain,
+    lockEnabled,
+    mainColumns,
+    mainRows,
+    table.columns,
+    table.rows,
+  ]);
 
   useEffect(() => {
     if (!lockEnabled) {
@@ -41,11 +76,24 @@ export function TablePane({
   }, [lockEnabled, scrollLeft]);
 
   return (
-    <section className={`table-pane ${isMain ? "main-pane" : ""}`}>
+    <section
+      className={`table-pane ${isMain ? "main-pane" : ""} ${focused ? "pane-focused" : ""}`}
+      tabIndex={focused ? 0 : -1}
+    >
       <header className="pane-header">
         <div className="pane-title">
           <span className="pane-label">{table.label}</span>
           {isMain && <span className="badge-main">MAIN</span>}
+          {!isMain && onSetAsMain && (
+            <button
+              type="button"
+              className="pane-set-main-btn"
+              onClick={onSetAsMain}
+              title="Use this source as the main comparison anchor"
+            >
+              Set as main
+            </button>
+          )}
         </div>
         {table.truncated && (
           <span className="truncation-banner">
@@ -81,11 +129,13 @@ export function TablePane({
         </div>
         <VirtualGrid
           columns={table.columns}
-          rows={table.rows}
+          rows={displayRows}
           mainColumns={mainColumns}
           mainRowCount={mainRowCount}
           isMain={isMain}
           highlightedIndices={highlightedIndices}
+          diffCellsByRow={diffCellsByRow}
+          missingRowIndices={missingRowIndices}
           selectedMainIndex={selectedMainIndex}
           onSelectMainRow={onSelectMainRow}
           onMainScroll={

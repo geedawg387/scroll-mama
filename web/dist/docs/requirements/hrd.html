@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>High-Level Requirements — scroll-mama</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../index.html">docs</a> / Requirements / HRD</p>
+      <h1>High-Level Requirements Document</h1>
+      <p class="muted">scroll-mama DevSecOps Tool — 5-Table Database Selector &amp; Comparator</p>
+
+      <h2>1. Purpose &amp; Scope</h2>
+      <p><strong>Goal:</strong> Provide a lightweight, developer-friendly tool to run the same user-defined SQL query across up to 5 tables (same database for prototype — Oracle or MySQL), view results in independently scrollable panes, and highlight related rows based on selection in the main table.</p>
+      <p><strong>Primary use case:</strong> Quick visual comparison across tables (prod vs staging, shards, pre/post migration) without complex JOINs or external diff tools.</p>
+      <p><strong>DevSecOps context:</strong> Security enforced outside the tool (DB privileges, network policies). No stored credentials or audit logs in v1. Web UI with optional CLI/desktop clients (deferred).</p>
+
+      <h2>2. Functional Requirements</h2>
+
+      <h3>FR1 — Database Connectivity (Oracle &amp; MySQL)</h3>
+      <dl>
+        <dt><span class="req-id">FR1.1</span></dt>
+        <dd>Connect to Oracle or MySQL using credentials provided at runtime (no stored credentials).</dd>
+        <dt><span class="req-id">FR1.2</span></dt>
+        <dd>Connection parameters via UI: database type, host, port, service/database name, username, password.</dd>
+        <dt><span class="req-id">FR1.3</span></dt>
+        <dd>Future: Sybase, SQLite.</dd>
+      </dl>
+
+      <h3>FR2 — Query Management</h3>
+      <dl>
+        <dt><span class="req-id">FR2.1</span></dt>
+        <dd>User-defined SQL stored in local config files (YAML).</dd>
+        <dt><span class="req-id">FR2.2</span></dt>
+        <dd>List available queries from config for user selection.</dd>
+        <dt><span class="req-id">FR2.3</span></dt>
+        <dd>Live SQL editing with basic syntax highlighting.</dd>
+        <dt><span class="req-id">FR2.4</span></dt>
+        <dd>Refresh re-executes current edited SQL on all 5 tables.</dd>
+      </dl>
+
+      <h3>FR3 — 5-Table Layout</h3>
+      <dl>
+        <dt><span class="req-id">FR3.1</span></dt>
+        <dd>Exactly 5 tables in stacked vertical layout.</dd>
+        <dt><span class="req-id">FR3.2</span></dt>
+        <dd>Top table is the main table.</dd>
+        <dt><span class="req-id">FR3.3</span></dt>
+        <dd>Same query per pane; target table/schema per configuration.</dd>
+      </dl>
+
+      <h3>FR4 — Scrolling Behavior</h3>
+      <dl>
+        <dt><span class="req-id">FR4.1</span></dt>
+        <dd>Independent vertical scrollbar per table.</dd>
+        <dt><span class="req-id">FR4.2</span></dt>
+        <dd>Lock Scrolling toggle.</dd>
+        <dt><span class="req-id">FR4.3</span></dt>
+        <dd>When locked: main table leads vertical and horizontal scroll for all others.</dd>
+        <dt><span class="req-id">FR4.4</span></dt>
+        <dd>Fewer rows in follower → blank space below.</dd>
+        <dt><span class="req-id">FR4.5</span></dt>
+        <dd>Fewer columns in follower → blank space to the right.</dd>
+      </dl>
+
+      <h3>FR5 — Row Selection &amp; Highlighting</h3>
+      <dl>
+        <dt><span class="req-id">FR5.1</span></dt>
+        <dd>Click or keyboard-select row in main table highlights matches elsewhere.</dd>
+        <dt><span class="req-id">FR5.2</span></dt>
+        <dd>Initial matching: all columns exact match (configurable later).</dd>
+        <dt><span class="req-id">FR5.3</span></dt>
+        <dd>No re-query on selection; highlight within loaded results only.</dd>
+      </dl>
+
+      <h3>FR6 — Pagination &amp; Row Limits</h3>
+      <dl>
+        <dt><span class="req-id">FR6.1</span></dt>
+        <dd>Global setting: first 1,000 rows or entire result set.</dd>
+        <dt><span class="req-id">FR6.2</span></dt>
+        <dd>Applies identically to all 5 tables.</dd>
+        <dt><span class="req-id">FR6.3</span></dt>
+        <dd>Status indicator when limited (e.g. Showing 1,000 of 12,345).</dd>
+      </dl>
+
+      <h3>FR7 — Refresh Behavior</h3>
+      <dl>
+        <dt><span class="req-id">FR7.1</span></dt>
+        <dd>Refresh re-runs live-edited query on all 5 tables.</dd>
+        <dt><span class="req-id">FR7.2</span></dt>
+        <dd>Respects global row limit.</dd>
+        <dt><span class="req-id">FR7.3</span></dt>
+        <dd>After refresh: scroll reset, highlights cleared.</dd>
+      </dl>
+
+      <h3>FR8 — CLI Support</h3>
+      <dl>
+        <dt><span class="req-id">FR8.1</span></dt>
+        <dd>TUI mode with 5-pane interactive scrolling.</dd>
+        <dt><span class="req-id">FR8.2</span></dt>
+        <dd>Script mode for CI (e.g. run --query X --output diff.json).</dd>
+        <dt><span class="req-id">FR8.3</span></dt>
+        <dd>Runtime choice of CLI mode.</dd>
+      </dl>
+
+      <h3>FR9 — Web &amp; Desktop</h3>
+      <dl>
+        <dt><span class="req-id">FR9.1</span></dt>
+        <dd>Central backend: connections, execution, pagination, limits.</dd>
+        <dt><span class="req-id">FR9.2</span></dt>
+        <dd>Web and Desktop are separate clients, same API.</dd>
+        <dt><span class="req-id">FR9.3</span></dt>
+        <dd>Backend stateless for results; client holds result sets.</dd>
+      </dl>
+
+      <h2>3. Non-Functional Requirements</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Requirement</th></tr></thead>
+        <tbody>
+          <tr><td><span class="req-id">NFR1.1</span></td><td>10,000 rows × 5 tables load within 5s (typical Oracle).</td></tr>
+          <tr><td><span class="req-id">NFR1.2</span></td><td>Scroll and highlight &lt;100ms.</td></tr>
+          <tr><td><span class="req-id">NFR2.1</span></td><td>Keyboard shortcuts for major actions.</td></tr>
+          <tr><td><span class="req-id">NFR2.2</span></td><td>Clear main-table and highlight indicators.</td></tr>
+          <tr><td><span class="req-id">NFR3.1</span></td><td>No credentials in config, logs, or persistent storage.</td></tr>
+          <tr><td><span class="req-id">NFR3.2</span></td><td>Native Oracle or MySQL client auth at runtime.</td></tr>
+          <tr><td><span class="req-id">NFR4.1</span></td><td>Config extensible for DB types, matching rules, per-table limits.</td></tr>
+          <tr><td><span class="req-id">NFR5.1</span></td><td>Backend deployable as single binary (Go).</td></tr>
+          <tr><td><span class="req-id">NFR5.2</span></td><td>Web frontend static files.</td></tr>
+          <tr><td><span class="req-id">NFR5.3</span></td><td>Desktop packages backend + frontend.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>4. Must Have vs Consider Later</h2>
+      <table>
+        <thead><tr><th>Must have (v1)</th><th>Consider later</th></tr></thead>
+        <tbody>
+          <tr><td>Oracle + MySQL</td><td>Sybase, SQLite</td></tr>
+          <tr><td>Same query, same DB</td><td>Different queries/DBs per table</td></tr>
+          <tr><td>Exact row highlight</td><td>Key-column / hash diff</td></tr>
+          <tr><td>Full result grids</td><td>Differences-only view (rows/cells that differ from main)</td></tr>
+          <tr><td>Global 1k / all</td><td>Per-table limits</td></tr>
+          <tr><td>Live edit + refresh</td><td>Query version history</td></tr>
+          <tr><td>Web UI + central backend</td><td>CLI TUI + script, Desktop shell</td></tr>
+          <tr><td>No credential storage</td><td>Encrypted credential store</td></tr>
+          <tr><td>No audit logging</td><td>Audit trail</td></tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>

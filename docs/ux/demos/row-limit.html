@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo: Row limit — scroll-mama</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../../index.html">docs</a> / <a href="index.html">UX Demos</a> / Row limit</p>
+      <a class="app-link" href="http://localhost:5173" target="_blank" rel="noopener">Open app →</a>
+      <h1>Demo: Row limit</h1>
+      <p><strong>Goal:</strong> Use global 1,000 vs all rows and read the truncation banner.</p>
+      <p class="muted setup-note"><strong>Setup:</strong> If starting fresh, complete <a href="empty-state.html">Empty state</a>, <a href="add-sources.html">Add sources</a>, and <a href="run-query.html">Run query</a> first.</p>
+      <p>
+        <span class="req-id">FR6.1</span>
+        <span class="req-id">FR6.2</span>
+        <span class="req-id">FR6.3</span>
+      </p>
+
+      <h2>Steps</h2>
+      <ol class="demo-steps">
+        <li>Select query <strong>All Orders</strong> from the dropdown.</li>
+        <li>Click <strong>1,000 rows</strong> in the toolbar (should appear active/highlighted).</li>
+        <li>On <strong>Prod (main)</strong>, read the pane header banner: <strong>Showing 1,000 of …</strong> — Prod total is ~1,149 rows (excludes staging-only ids 800–850).</li>
+        <li>Confirm follower panes are not truncated (Staging still shows 15 rows).</li>
+        <li>Click <strong>All rows</strong>. Prod banner disappears and Prod shows all 1,200 rows (scroll far down to see synthetic ids).</li>
+        <li>Switch to <strong>Active Orders</strong> with <strong>1,000 rows</strong> — Prod still truncates at 1,000 because filtered prod data exceeds the limit.</li>
+      </ol>
+
+      <div class="expected">
+        <h3>Expected result</h3>
+        <ul>
+          <li>Row limit applies to every pane on refresh/limit change.</li>
+          <li>Truncation banner only on panes where <code>rows.length &lt; totalRowCount</code>.</li>
+          <li><strong>All rows</strong> shows full mock row counts per pane.</li>
+        </ul>
+      </div>
+
+      <h2>Troubleshooting</h2>
+      <p class="muted">No banner on Prod with All Orders + 1,000 limit — ensure query is All Orders (largest dataset), not Pending.</p>
+
+      <nav class="demo-nav">
+        <a href="sql-editor.html">← SQL editor</a>
+        <a href="row-highlight.html">Next: Row highlight →</a>
+      </nav>
+    </main>
+  </div>
+  <script src="../../assets/nav.js"></script>
+</body>
+</html>

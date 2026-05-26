@@ -17,6 +17,12 @@ function Find-GoExe {
 $goOk = $false
 $webOk = $false
 
+Write-Host "== generate-fixtures =="
+Push-Location (Join-Path $Root "web")
+npx vite-node ../scripts/generate_fixtures.ts
+if ($LASTEXITCODE -ne 0) { Pop-Location; throw "generate_fixtures failed" }
+Pop-Location
+
 Write-Host "== validate-config =="
 python "$Root\scripts\validate_config.py" "$Root\config\example.yaml" "$Root\docs\config\schema.json"
 

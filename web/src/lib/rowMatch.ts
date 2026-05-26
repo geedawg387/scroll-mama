@@ -2,6 +2,25 @@ export function rowKey(row: unknown[]): string {
   return JSON.stringify(row);
 }
 
+export function getIdColumnIndex(columns: string[]): number {
+  const named = columns.indexOf("id");
+  return named >= 0 ? named : 0;
+}
+
+export function findRowIndicesById(
+  rows: unknown[][],
+  idIndex: number,
+  targetId: unknown
+): number[] {
+  const indices: number[] = [];
+  for (let i = 0; i < rows.length; i++) {
+    if (rows[i][idIndex] === targetId) {
+      indices.push(i);
+    }
+  }
+  return indices;
+}
+
 export function findMatchingRowIndices(
   rows: unknown[][],
   targetKey: string
@@ -32,8 +51,10 @@ export function buildMatchMap(
 
 export function buildHighlightsBySlot(
   mainRows: unknown[][],
-  followers: { slot: number; rows: unknown[][] }[],
-  selectedMainIndex: number | null
+  mainColumns: string[],
+  followers: { slot: number; rows: unknown[][]; columns: string[] }[],
+  selectedMainIndex: number | null,
+  lockEnabled: boolean
 ): Map<number, Set<number>> {
   const result = new Map<number, Set<number>>();
   if (selectedMainIndex === null || selectedMainIndex < 0) {
@@ -43,9 +64,19 @@ export function buildHighlightsBySlot(
   if (!mainRow) {
     return result;
   }
-  const key = rowKey(mainRow);
-  for (const { slot, rows } of followers) {
-    const indices = findMatchingRowIndices(rows, key);
+
+  if (lockEnabled) {
+    for (const { slot } of followers) {
+      result.set(slot, new Set([selectedMainIndex]));
+    }
+    return result;
+  }
+
+  const mainIdIndex = getIdColumnIndex(mainColumns);
+  const targetId = mainRow[mainIdIndex];
+  for (const { slot, rows, columns } of followers) {
+    const idIndex = getIdColumnIndex(columns);
+    const indices = findRowIndicesById(rows, idIndex, targetId);
     if (indices.length > 0) {
       result.set(slot, new Set(indices));
     }

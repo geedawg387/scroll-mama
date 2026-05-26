@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Offline Demo — scroll-mama</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../index.html">docs</a> / <a href="index.html">Use Cases</a> / Offline Demo</p>
+      <h1>Offline Demo / Training</h1>
+      <p><strong>Walkthrough:</strong> <a href="../ux/demos/index.html">UI Demos hub</a> (mock UI, no backend).</p>
+      <p><strong>Scenario:</strong> Demo the tool without database credentials using in-memory mock fixtures or file provider CSVs.</p>
+      <pre><code># Mock UI (default): npm run dev — no backend required
+# File provider (backend):
+provider: file
+tables:
+  - slot: 0
+    file: fixtures/table1/orders.csv</code></pre>
+      <p>Walkthrough: <a href="../ux/demos/index.html">UI Demos hub</a>. Backend file mode wired via <code>POST /api/execute</code> (MVP 2).</p>
+    </main>
+  </div>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UI Demos — scroll-mama</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../../index.html">docs</a> / UX / UI Demos</p>
+      <h1>UI Demos <span class="badge mvp">Mock UI</span></h1>
+      <p>
+        Step-by-step walkthroughs for each area of the web comparator.
+        Follow these while the app runs at <a href="http://localhost:5173" target="_blank" rel="noopener">http://localhost:5173</a>.
+      </p>
+
+      <h2>Before you start</h2>
+      <ol class="demo-steps">
+        <li>Stop any old Vite dev server (close terminals that ran <code>npm run dev</code>).</li>
+        <li>From the repo root, start the mock UI:
+          <pre><code>powershell -File dev-web.ps1</code></pre>
+        </li>
+        <li>Open <a href="http://localhost:5173" target="_blank" rel="noopener">http://localhost:5173</a> in your browser.</li>
+        <li>No Go backend is required — data comes from in-memory mock fixtures.</li>
+        <li>The app starts <strong>blank</strong>. Add sources before running queries (demos 1–3).</li>
+      </ol>
+      <p class="muted">
+        If port 5173 is busy, Vite will fail (strict port). Free the port or stop the other process.
+      </p>
+
+      <h2>Recommended order</h2>
+      <p>Work through demos top to bottom — setup demos first, then comparison features.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>1. Empty state</h3>
+          <p>Blank welcome screen on first load.</p>
+          <a href="empty-state.html">Start walkthrough →</a>
+        </div>
+        <div class="card">
+          <h3>2. Add sources</h3>
+          <p>Main + comparison sources (up to 5).</p>
+          <a href="add-sources.html">Demo →</a>
+        </div>
+        <div class="card">
+          <h3>3. Run query</h3>
+          <p>Refresh to load all panes.</p>
+          <a href="run-query.html">Demo →</a>
+        </div>
+        <div class="card">
+          <h3>4. Five-pane layout</h3>
+          <p>Prod (main), followers, provider badge.</p>
+          <a href="five-pane-layout.html">Demo →</a>
+        </div>
+        <div class="card">
+          <h3>5. Query selector</h3>
+          <p>Switch saved queries and refresh.</p>
+          <a href="query-selector.html">Demo →</a>
+        </div>
+        <div class="card">
+          <h3>6. SQL editor</h3>
+          <p>Edit SQL and re-run on all panes.</p>
+          <a href="sql-editor.html">Demo →</a>
+        </div>
+        <div class="card">
+          <h3>7. Row limit</h3>
+          <p>1,000 rows vs all rows + truncation banner.</p>
+          <a href="row-limit.html">Demo →</a>
+        </div>
+        <div class="card">
+          <h3>8. Row highlight</h3>
+          <p>Click main row → exact match in followers.</p>
+          <a href="row-highlight.html">Demo →</a>
+        </div>
+        <div class="card">
+          <h3>9. Lock scroll</h3>
+          <p>Synced scroll and padding for missing rows/cols.</p>
+          <a href="lock-scroll.html">Demo →</a>
+        </div>
+        <div class="card">
+          <h3>10. Connection dialog</h3>
+          <p>Oracle or MySQL credentials (mock connect).</p>
+          <a href="connection-dialog.html">Demo →</a>
+        </div>
+        <div class="card">
+          <h3>11. Keyboard shortcuts</h3>
+          <p>R, L, arrows, 1–5, Esc.</p>
+          <a href="keyboard-shortcuts.html">Demo →</a>
+        </div>
+        <div class="card">
+          <h3>Scenario index</h3>
+          <p>Test-case ids in the first 1,000 rows.</p>
+          <a href="demo-scenarios.html">Reference →</a>
+        </div>
+      </div>
+
+      <nav class="demo-nav">
+        <span></span>
+        <a href="empty-state.html">First demo: Empty state →</a>
+      </nav>
+    </main>
+  </div>
+  <script src="../../assets/nav.js"></script>
+</body>
+</html>

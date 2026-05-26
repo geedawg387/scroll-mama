@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scroll-mama.local/config/v1.schema.json",
+  "title": "scroll-mama configuration",
+  "type": "object",
+  "required": ["version", "provider", "queries", "tables", "defaults"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "provider": { "type": "string", "enum": ["file", "oracle", "mysql"] },
+    "queries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "sql"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "sql": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "tables": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["slot", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "slot": { "type": "integer", "minimum": 0, "maximum": 4 },
+          "label": { "type": "string", "minLength": 1 },
+          "file": { "type": "string", "minLength": 1 },
+          "schema": { "type": "string", "minLength": 1 },
+          "table": { "type": "string", "minLength": 1 }
+        },
+        "anyOf": [
+          { "required": ["file"] },
+          { "required": ["schema", "table"] }
+        ]
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "required": ["rowLimit", "matchMode"],
+      "additionalProperties": false,
+      "properties": {
+        "rowLimit": { "type": "integer", "minimum": 0 },
+        "matchMode": { "type": "string", "enum": ["exact"] }
+      }
+    }
+  }
+}

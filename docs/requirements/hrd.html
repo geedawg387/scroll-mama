@@ -15,20 +15,20 @@
       <p class="muted">scroll-mama DevSecOps Tool — 5-Table Database Selector &amp; Comparator</p>
 
       <h2>1. Purpose &amp; Scope</h2>
-      <p><strong>Goal:</strong> Provide a lightweight, developer-friendly tool to run the same user-defined SQL query across up to 5 tables (same Oracle DB for prototype), view results in independently scrollable panes, and highlight related rows based on selection in the main table.</p>
+      <p><strong>Goal:</strong> Provide a lightweight, developer-friendly tool to run the same user-defined SQL query across up to 5 tables (same database for prototype — Oracle or MySQL), view results in independently scrollable panes, and highlight related rows based on selection in the main table.</p>
       <p><strong>Primary use case:</strong> Quick visual comparison across tables (prod vs staging, shards, pre/post migration) without complex JOINs or external diff tools.</p>
-      <p><strong>DevSecOps context:</strong> Security enforced outside the tool (DB privileges, network policies). No stored credentials or audit logs in v1. CI-friendly CLI and developer desktop/web tool.</p>
+      <p><strong>DevSecOps context:</strong> Security enforced outside the tool (DB privileges, network policies). No stored credentials or audit logs in v1. Web UI with optional CLI/desktop clients (deferred).</p>
 
       <h2>2. Functional Requirements</h2>
 
-      <h3>FR1 — Database Connectivity (Oracle First)</h3>
+      <h3>FR1 — Database Connectivity (Oracle &amp; MySQL)</h3>
       <dl>
         <dt><span class="req-id">FR1.1</span></dt>
-        <dd>Connect to Oracle using credentials provided at runtime (no stored credentials).</dd>
+        <dd>Connect to Oracle or MySQL using credentials provided at runtime (no stored credentials).</dd>
         <dt><span class="req-id">FR1.2</span></dt>
-        <dd>Connection parameters (host, port, service/SID, username, password) via UI or CLI.</dd>
+        <dd>Connection parameters via UI: database type, host, port, service/database name, username, password.</dd>
         <dt><span class="req-id">FR1.3</span></dt>
-        <dd>Future: Sybase, MySQL, SQLite.</dd>
+        <dd>Future: Sybase, SQLite.</dd>
       </dl>
 
       <h3>FR2 — Query Management</h3>
@@ -126,7 +126,7 @@
           <tr><td><span class="req-id">NFR2.1</span></td><td>Keyboard shortcuts for major actions.</td></tr>
           <tr><td><span class="req-id">NFR2.2</span></td><td>Clear main-table and highlight indicators.</td></tr>
           <tr><td><span class="req-id">NFR3.1</span></td><td>No credentials in config, logs, or persistent storage.</td></tr>
-          <tr><td><span class="req-id">NFR3.2</span></td><td>Native Oracle client auth at runtime.</td></tr>
+          <tr><td><span class="req-id">NFR3.2</span></td><td>Native Oracle or MySQL client auth at runtime.</td></tr>
           <tr><td><span class="req-id">NFR4.1</span></td><td>Config extensible for DB types, matching rules, per-table limits.</td></tr>
           <tr><td><span class="req-id">NFR5.1</span></td><td>Backend deployable as single binary (Go).</td></tr>
           <tr><td><span class="req-id">NFR5.2</span></td><td>Web frontend static files.</td></tr>
@@ -138,13 +138,13 @@
       <table>
         <thead><tr><th>Must have (v1)</th><th>Consider later</th></tr></thead>
         <tbody>
-          <tr><td>Oracle only</td><td>Sybase, MySQL, SQLite</td></tr>
+          <tr><td>Oracle + MySQL</td><td>Sybase, SQLite</td></tr>
           <tr><td>Same query, same DB</td><td>Different queries/DBs per table</td></tr>
           <tr><td>Exact row highlight</td><td>Key-column / hash diff</td></tr>
+          <tr><td>Full result grids</td><td>Differences-only view (rows/cells that differ from main)</td></tr>
           <tr><td>Global 1k / all</td><td>Per-table limits</td></tr>
           <tr><td>Live edit + refresh</td><td>Query version history</td></tr>
-          <tr><td>CLI TUI + script</td><td>Plugin system</td></tr>
-          <tr><td>Central backend</td><td>Full offline standalone</td></tr>
+          <tr><td>Web UI + central backend</td><td>CLI TUI + script, Desktop shell</td></tr>
           <tr><td>No credential storage</td><td>Encrypted credential store</td></tr>
           <tr><td>No audit logging</td><td>Audit trail</td></tr>
         </tbody>

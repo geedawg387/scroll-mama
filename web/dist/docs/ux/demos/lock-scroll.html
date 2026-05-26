@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo: Lock scroll — scroll-mama</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div id="sidebar-nav"></div></aside>
+    <main>
+      <p class="breadcrumb"><a href="../../index.html">docs</a> / <a href="index.html">UX Demos</a> / Lock scroll</p>
+      <a class="app-link" href="http://localhost:5173" target="_blank" rel="noopener">Open app →</a>
+      <h1>Demo: Lock scroll &amp; padding</h1>
+      <p><strong>Goal:</strong> Sync vertical/horizontal scroll from main pane and see padding for shorter panes.</p>
+      <p class="muted setup-note"><strong>Setup:</strong> If starting fresh, complete <a href="empty-state.html">Empty state</a>, <a href="add-sources.html">Add sources</a>, and <a href="run-query.html">Run query</a> first.</p>
+      <p>
+        <span class="req-id">FR4.2</span>
+        <span class="req-id">FR4.3</span>
+        <span class="req-id">FR4.4</span>
+        <span class="req-id">FR4.5</span>
+      </p>
+
+      <h2>Steps</h2>
+      <ol class="demo-steps">
+        <li>Select <strong>All Orders</strong> and <strong>All rows</strong>.</li>
+        <li>Check <strong>Lock scrolling</strong> in the toolbar (or press <strong>L</strong> after clicking outside the SQL editor).</li>
+        <li>Scroll <strong>Prod (main)</strong> down several screens. Follower panes should scroll vertically in sync.</li>
+        <li>Scroll Prod horizontally (if needed). Shard B and others align horizontal scroll with main column layout.</li>
+        <li>Scroll Prod to id <strong>825</strong> (Staging-only): Prod shows <strong>pink padding rows</strong> while Staging has data — FR4.4.</li>
+        <li>Compare column headers: <strong>Shard B</strong> has 4 columns (no <code>updated_at</code>). With lock on, extra columns in main show as <strong>pink padding cells</strong> to the right in Shard B — FR4.5.</li>
+        <li>Uncheck lock scroll and scroll Staging independently — it should move on its own.</li>
+      </ol>
+
+      <div class="expected">
+        <h3>Expected result</h3>
+        <ul>
+          <li>When locked, only Prod drives scroll; followers resist manual scroll.</li>
+          <li>Padding rows/cells use pink background (<code>--padding-bg</code>).</li>
+          <li>Staging omits id 15; Prod-only block 900–950 appears only in main with All Orders + All rows.</li>
+        </ul>
+      </div>
+
+      <h2>Troubleshooting</h2>
+      <p class="muted">Lock appears off in followers — ensure checkbox is checked on toolbar. No padding — need All Orders + lock + scroll main past follower row count.</p>
+
+      <nav class="demo-nav">
+        <a href="row-highlight.html">← Row highlight</a>
+        <a href="connection-dialog.html">Next: Connection dialog →</a>
+      </nav>
+    </main>
+  </div>
+  <script src="../../assets/nav.js"></script>
+</body>
+</html>
